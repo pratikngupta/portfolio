@@ -2,7 +2,7 @@
 title: "Multi-Tenant Kubernetes Platform"
 description: "Multi-tenant platform on Crossplane, KubeVela, and vCluster, with tenant isolation and self-service provisioning."
 role: "Platform build"
-outcome: "Multi-tenant provisioning on one cluster."
+outcome: "Self-service tenant namespaces and isolated virtual control planes on one shared Kubernetes cluster."
 tags: ["Crossplane", "KubeVela", "vCluster", "Kubernetes"]
 date: "2025-09-01"
 featured: true

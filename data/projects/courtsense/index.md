@@ -1,7 +1,7 @@
 ---
 title: "Bench-Bosses 3x3 Basketball Video Analytics v2.0.0"
 role: "Build & release"
-outcome: "Released as v2.0.0."
+outcome: "Shipped v2.0.0 with RF-DETR + SAM 2 + ByteTrack tracking, 2D-to-3D court homography, OCR clock sync, and a Next.js coaching UI."
 featured: true
 order: 5
 description: "Automated 3x3 basketball analysis system for Canada Basketball — RF-DETR and SAM 2 detection with ByteTrack identity, turning broadcast footage into professional coaching insight."

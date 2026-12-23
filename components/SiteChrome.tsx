@@ -47,7 +47,6 @@ export function SiteFooter({ fullName, location, email }: SiteFooterProps) {
       <p>
         {fullName} · {location} · <a href={`mailto:${email}`}>{email}</a>
       </p>
-      <p>Type: Bricolage Grotesque &amp; Public Sans (OFL).</p>
     </footer>
   );
 }

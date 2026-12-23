@@ -3,7 +3,7 @@
   "fullName": "Pratik Narendra Gupta",
   "email": "pgupta85@uwo.ca",
   "location": "London, Ontario, Canada",
-  "context": "Software engineer and MESc researcher in London, Ontario. I work where flight control, security research, and cloud platforms meet — and I take the work through to live testing.",
+  "context": "Software engineer and MESc researcher in London, Ontario. I build flight control, security research, and cloud platform systems — and take them through to live testing.",
   "social": [
     {
       "name": "GitHub",
@@ -87,7 +87,7 @@
     "awardCite": "Canadian Tech Summit · Motor-Shield"
   },
   "hardware": {
-    "heading": "Built at home, too",
+    "heading": "Homelab & Hardware",
     "body": "Outside term time I build the kind of systems I research: ESP32 and ESPHome smart-home devices I can reflash from my desk, printed parts on a Bambu Lab A1, and a multi-node homelab running Ubuntu, Docker, Traefik, and Tailscale.",
     "tags": [
       "ESP32 / ESPHome",
@@ -99,7 +99,7 @@
     ]
   },
   "photography": {
-    "heading": "Photography, separately",
+    "heading": "Photography",
     "body": "Deep-sky astrophotography — M31 and beyond — and wildlife, shot on a Canon EOS R50. The full portfolio lives on its own site.",
     "url": "https://photo.debugs.dev/",
     "frames": [
@@ -122,6 +122,6 @@
     "body": "Engineering roles and research collaboration — write to pgupta85@uwo.ca. Draft the note here; it opens in your mail app, ready to edit.",
     "subject": "Engineering / research collaboration — Pratik Gupta",
     "draft": "Hello Pratik,\n\nI’d like to discuss a software engineering role. I’ve been following your work on flight control and cloud platforms.\n\nBest regards",
-    "status": "Your mail app opens with the draft ready to send."
+    "status": ""
   }
 }

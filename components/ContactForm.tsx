@@ -71,9 +71,11 @@ export default function ContactForm({
           {copied ? "Copied email" : "Copy email"}
         </button>
       </div>
-      <p className="form-status" id="form-status" aria-live="polite">
-        {status}
-      </p>
+      {status && (
+        <p className="form-status" id="form-status" aria-live="polite">
+          {status}
+        </p>
+      )}
     </form>
   );
 }

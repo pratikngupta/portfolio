@@ -48,15 +48,31 @@
 .home-header nav a { text-decoration: none; font-weight: 550; white-space: nowrap; }
 .home-header nav a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
-/* Opening: title + intro + CTA on the left, interactive work deck on the right */
+/* Opening: title + intro + CTA on the left, concise facts on the right */
 .home-opening {
   max-width: 1280px; margin-inline: auto;
-  padding: clamp(28px, 4.5vw, 60px) var(--home-pad) clamp(40px, 6vw, 76px);
+  padding: clamp(32px, 5vw, 68px) var(--home-pad) clamp(36px, 5.5vw, 68px);
   display: grid; isolation: isolate;
-  gap: clamp(1.5rem, 3vw, 3.25rem);
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3.5vw, 4rem);
+  align-items: end;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   border-bottom: 1px solid var(--home-line);
+}
+.home-opening-facts {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--home-line);
+}
+.home-opening-facts > div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--home-line);
+}
+.home-opening-facts dt {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--home-accent);
+}
+.home-opening-facts dd {
+  margin: 0.2rem 0 0; color: var(--home-ink); font-size: 0.96rem; line-height: 1.45;
 }
 .home-opening-copy {
   display: grid;
@@ -266,7 +282,8 @@
 .home .prose h2 { font-size: 1.55rem; } .home .prose h3 { font-size: 1.25rem; }
 .home .prose p, .home .prose ul, .home .prose ol, .home .prose blockquote, .home .prose pre, .home .prose table { margin: 1.05rem 0; }
 .home .prose a { color: var(--home-accent-ink); text-underline-offset: 3px; }
-.home .prose ul, .home .prose ol { padding-inline-start: 1.5rem; }
+.home .prose ul { padding-inline-start: 1.5rem; list-style-type: disc; }
+.home .prose ol { padding-inline-start: 1.5rem; list-style-type: decimal; }
 .home .prose li { margin: 0.35rem 0; }
 .home .prose blockquote { border-inline-start: 3px solid var(--home-accent); padding-inline-start: 1.1rem; color: var(--home-muted); font-style: italic; }
 .home .prose code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.88em; background: var(--home-tone); padding: 0.15em 0.4em; border-radius: 6px; }

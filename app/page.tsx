@@ -1,7 +1,6 @@
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import SamplerFan from "@/components/SamplerFan";
 import ContactForm from "@/components/ContactForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getHomeData } from "@/lib/site-data";
@@ -18,7 +17,6 @@ export default function Home() {
   const allExperience = getAllExperiences();
   const posts = getAllPosts();
   const {
-    plates,
     projects,
     experience,
     research,
@@ -36,12 +34,7 @@ export default function Home() {
       <SiteHeader name={data.name} hasNotes={posts.length > 0} />
 
       <main>
-        <section
-          className="home-opening"
-          id="top"
-          data-signature
-          data-own="fan of drawn work plates"
-        >
+        <section className="home-opening" id="top">
           <div className="home-opening-copy">
             <h1 className="title ts-title">{data.name}</h1>
             <p className="context">{data.context}</p>
@@ -54,7 +47,20 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <SamplerFan plates={plates} />
+          <dl className="home-opening-facts" aria-label="Quick overview">
+            <div>
+              <dt>Focus</dt>
+              <dd>Flight control, security research &amp; cloud platforms</dd>
+            </div>
+            <div>
+              <dt>Current</dt>
+              <dd>Technical Controls Director, Western Aero Design · MESc, Western University</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{data.location}</dd>
+            </div>
+          </dl>
         </section>
 
         <section className="piece" id="range" aria-labelledby="range-h">

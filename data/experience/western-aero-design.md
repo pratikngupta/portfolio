@@ -1,27 +1,25 @@
 ---
 company: "Western Aero Design"
 logo: "/logo/wad.png"
-title: "Technical Control Director"
+title: "Technical Controls Director"
 date: "September 2025 — Present"
-description: "Architected an end-to-end autonomous mission system for a VTOL platform, achieving 3rd place in Presentation and 4th in Technical Report at SAE Aero Design 2026 (Tampa, Florida)."
-tags: ["PX4", "Raspberry Pi", "LoRa", "Embedded Linux", "Autonomous Systems", "GNC", "C++", "Python"]
+description: "Joined as Software Lead (Sep 2025–May 2026; 3rd in Presentation and 4th in Technical Report at SAE Aero Design East 2026, Lakeland, Florida); promoted to Technical Controls Director (May 2026–Present) leading ArduPlane VTOL flight control and autonomy."
+tags: ["ArduPlane", "PX4", "Raspberry Pi", "LoRa", "Embedded Linux", "Autonomous Systems", "GNC", "C++", "Python"]
 link: "#"
-when: "2026 — 2027"
+when: "2025 — Present"
 featured: true
 order: 1
 ---
 
-# Technical Control Director – Western Aero Design
+# Technical Controls Director – Western Aero Design
 
-Architecting an end-to-end **autonomous mission system** for a VTOL platform, defining GNC workflows, mission sequencing, and service boundaries across flight and payload subsystems.
-
-Joined as **Lead Software Engineer** (September 2025); promoted to **Technical Control Director** (May 2026).
+Joined as **Software Lead** (September 2025 – May 2026) and promoted to **Technical Controls Director** (May 2026 – Present), architecting an end-to-end autonomous mission system for a tilt-tricopter VTOL platform and leading flight control, GNC workflows, and live testing.
 
 ## Key Responsibilities
 
-- **Autonomous Mission System**: Architected an end-to-end autonomous mission system for a VTOL platform, defining **GNC workflows**, mission sequencing, and service boundaries across flight and payload subsystems.
-- **PX4 Firmware**: Developed and customized **PX4 firmware**, including custom drivers and bootloader modifications, enabling seamless integration of onboard sensors, payload systems, and communication interfaces.
-- **Telemetry & Command Protocols**: Designed and implemented low-latency, secure telemetry and command protocols (custom message schemas over **LoRa**), enabling real-time coordination between aircraft, payload, and ground station under constrained network conditions.
-- **Payload System**: Engineered a **Raspberry Pi–based payload system**, integrating motors, sensors, and embedded Linux services; delivered fault-tolerant autonomous deployment with reliable hardware–software interfacing (**SPI/I2C/UART**).
-- **SITL/HITL Testing**: Led Software-in-the-Loop (SITL) and Hardware-in-the-Loop (HITL) testing pipelines, driving iterative debugging, parameter tuning, and root-cause analysis to reduce mission-critical failures.
-- **Competition Results**: Achieved **3rd place in Presentation** and **4th place in Technical Report** at **SAE Aero Design 2026** (Tampa, Florida).
+- **Flight Control & Autonomy**: Leading ArduPlane flight control and autonomy on MicoAir 743v2 / v3 controllers with Holybro H-RTK ZED-F9P GNSS positioning for transition, loiter, and return-to-launch behaviour.
+- **PX4 Firmware (Earlier Stack)**: Developed and customized **PX4 firmware**, including custom drivers and bootloader modifications, integrating onboard sensors, payload systems, and communication interfaces.
+- **Telemetry & Command Protocols**: Designed and implemented low-latency telemetry and command protocols (custom message schemas over **LoRa**), coordinating aircraft, payload, and ground station under constrained link conditions.
+- **Payload System**: Engineered a **Raspberry Pi–based payload system**, integrating motors, sensors, and embedded Linux services over **SPI/I2C/UART**.
+- **SITL/HITL Testing**: Led Software-in-the-Loop (SITL) and Hardware-in-the-Loop (HITL) testing pipelines for iterative debugging, parameter tuning, and root-cause analysis.
+- **Competition Results**: As Software Lead at **SAE Aero Design East 2026** (Lakeland, Florida), placed **3rd in Presentation** and **4th in Technical Report**.
