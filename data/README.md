@@ -22,7 +22,7 @@ at build time. No content is hardcoded in `app/` or `components/`.
   `order`. Use `when` for the short display label (e.g. `"2026 — 2027"`, `"Now"`).
 - New project? Add `projects/<slug>/index.md` with `title`, `tags`, `role`,
   `outcome`, `featured`, `order`, then reference its slug in `portfolio.json`.
-- `portfolio.json` → `photography.url`: empty string keeps the placeholder
+- `portfolio.json` → `photography.url`: empty string keeps the placeholder; `photography.frames` (alt/caption/src/href) renders the photo frames — add or swap entries to change them
   link (marked `data-needs`); set it to the real URL to activate it.
 - After editing: `npm run build`. The build fails loudly if a plate points at
   a missing or non-featured project, so bad references never ship silently.

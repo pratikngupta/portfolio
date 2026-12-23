@@ -101,7 +101,21 @@
   "photography": {
     "heading": "Photography, separately",
     "body": "Deep-sky astrophotography — M31 and beyond — and wildlife, shot on a Canon EOS R50. The full portfolio lives on its own site.",
-    "url": ""
+    "url": "https://photo.debugs.dev/",
+    "frames": [
+      {
+        "alt": "Yosemite Black",
+        "caption": "Yosemite · landscape",
+        "src": "https://photo.debugs.dev/renditions/landscape-mountains-hero-yosemite-black-2560.webp",
+        "href": "https://photo.debugs.dev/photo/landscape/mountains/hero-yosemite-black/"
+      },
+      {
+        "alt": "Sparrows",
+        "caption": "Sparrows · wildlife · Canon EOS R50",
+        "src": "https://photo.debugs.dev/renditions/birds-sparrows-img_0907-featured-hero-2560.webp",
+        "href": "https://photo.debugs.dev/photo/birds/sparrows/img_0907-featured-hero/"
+      }
+    ]
   },
   "contact": {
     "heading": "Get in touch",

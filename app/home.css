@@ -147,7 +147,8 @@
 .home .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: start; }
 .home .tags li { border: 1px solid var(--home-ink); border-radius: 999px; padding: 0.4em 0.9em; font-weight: 600; background: var(--home-paper); }
 .home .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.2rem; }
-.home .frame { aspect-ratio: 4 / 3; border: 1px dashed var(--home-muted); border-radius: 14px; }
+.home .frame { aspect-ratio: 4 / 3; border: 1px solid var(--home-line); border-radius: 14px; overflow: hidden; display: block; }
+.home .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .home .frame-sky { background: linear-gradient(180deg, #20242e, #3c4557); }
 .home .frame-wild { background: linear-gradient(180deg, #c9c2ae, #8d947f); }
 .home .frames figcaption { margin-top: 0.6rem; color: var(--home-muted); }

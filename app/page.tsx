@@ -164,17 +164,17 @@ export default function Home() {
           <h2 className="ts-title" id="photo-h">{photography.heading}</h2>
           <p className="lede">{photography.body}</p>
           <div className="frames" aria-label="Photography frames">
-            <figure>
-              <div className="frame frame-sky" role="img" aria-label="Reserved frame for deep-sky astrophotography, M31" />
-              <figcaption>M31 · deep sky</figcaption>
-            </figure>
-            <figure>
-              <div className="frame frame-wild" role="img" aria-label="Reserved frame for wildlife photography" />
-              <figcaption>Wildlife · Canon EOS R50</figcaption>
-            </figure>
+            {photography.frames?.map((f) => (
+              <figure key={f.href || f.alt}>
+                <a className="frame" href={f.href || photography.url} target="_blank" rel="noopener noreferrer">
+                  {f.src ? <img src={f.src} alt={f.alt} loading="lazy" /> : null}
+                </a>
+                <figcaption>{f.caption}</figcaption>
+              </figure>
+            ))}
           </div>
           <p style={{ marginTop: "1.6rem" }}>
-            <a className="text-link" href={photography.url || "#photography"} {...(photography.url ? {} : { "data-needs": "photography portfolio URL" })}>Photography portfolio ↗</a>
+            <a className="text-link" href={photography.url || "#photography"} {...(photography.url ? { target: "_blank", rel: "noopener noreferrer" } : { "data-needs": "photography portfolio URL" })}>Photography portfolio ↗</a>
           </p>
         </section>
 
