@@ -46,9 +46,9 @@
 
 /* Opening: title/context left, fan centre, pills left, action right */
 .home-opening {
-  min-block-size: min(96svh, 78vw);
+  min-block-size: 230svh;
   padding: var(--home-pad); display: grid; isolation: isolate;
-  gap: clamp(0.85rem, 1.65vw, 2rem); align-items: center;
+  gap: clamp(0.85rem, 1.65vw, 2rem); align-items: start; align-content: start;
   grid-template-columns: 1fr 3.2fr 1fr;
   grid-template-rows: auto auto 1fr;
   grid-template-areas: "title title ." "context context ." "pills fan action";
@@ -64,7 +64,8 @@
   grid-area: context; max-inline-size: 41ch;
   font-size: clamp(1.125rem, 1.56vw, 2rem); line-height: 1.4; color: var(--home-muted);
 }
-.home-fan-wrap { grid-area: fan; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.home-fan-wrap { grid-area: fan; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start;
+  position: sticky; top: clamp(16px, 7vh, 80px); align-self: start; }
 .home-fan {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
   place-items: center; min-block-size: min(56svh, 36vw); padding-block: 3vw;
@@ -168,7 +169,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
     grid-template-areas: "title" "context" "fan" "pills" "action";
-    min-block-size: auto;
+    min-block-size: 190svh;
   }
   .home-header nav { flex-wrap: wrap; overflow: visible; margin-left: 0; }
   .home-action { justify-self: stretch; text-align: start; }

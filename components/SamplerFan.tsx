@@ -43,8 +43,11 @@ export default function SamplerFan({ plates }: { plates: Plate[] }) {
       if (!el) return;
       if (manualRef.current && Math.abs(window.scrollY - manualRef.current.y) < 120) return;
       manualRef.current = null;
-      const rect = el.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.6)));
+      const opening = el.closest(".home-opening");
+      if (!opening) return;
+      const rect = opening.getBoundingClientRect();
+      const openingTop = rect.top + window.scrollY;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - openingTop) / (rect.height * 0.55)));
       setSelected(Math.min(plates.length - 1, Math.floor(progress * plates.length)));
     };
     const onScroll = () => {
