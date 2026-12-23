@@ -1,4 +1,5 @@
 ---
+featured: false
 title: "Home Server"
 description: "A scalable and secure home server architecture using Docker, Traefik, and Cloudflare."
 date: "2023-01-01"

@@ -1,65 +1,100 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import { getExperienceBySlug } from "@/lib/experience";
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { getAllExperiences, getExperienceBySlug } from "@/lib/experience";
 
-interface Props {
-  params: Promise<{
-    slug: string;
-  }>;
+export function generateStaticParams() {
+  return getAllExperiences().map((e) => ({ slug: e.slug }));
 }
 
-export async function generateStaticParams() {
-  const { getAllExperiences } = await import("@/lib/experience");
-  const experiences = getAllExperiences();
+const stripLeadingH1 = (md: string) => md.replace(/^\s*#\s+[^\n]*\n+/, "");
 
-  return experiences.map((exp) => ({
-    slug: exp.slug,
-  }));
-}
-
-export default async function ExperiencePage({ params }: Props) {
+export default async function ExperiencePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const experience = getExperienceBySlug(slug);
+  const exp = getExperienceBySlug(slug);
+  if (!exp) notFound();
 
-  if (!experience) {
-    notFound();
-  }
+  const tags = exp.tags ?? [];
+  const link = exp.link && exp.link !== "#" ? exp.link : null;
 
   return (
-    <>
-      <div className="mx-auto max-w-3xl px-6 py-12 sm:px-6 lg:px-8">
-        <Link
-          href="/experience"
-          className="group mb-8 inline-flex items-center text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          Back to Experience
-        </Link>
+    <article className="px-5 py-10 md:px-10 md:py-14">
+      <Link
+        href="/experience"
+        className="group mb-8 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.12em] text-ink-2 hover:text-mark"
+      >
+        <ArrowLeft
+          className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+          strokeWidth={2.5}
+        />
+        BACK TO RECORD
+      </Link>
 
-        <article className="prose prose-slate dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
-          <h1 className="font-handwriting text-5xl mb-2">
-            {experience.company}
-          </h1>
-          <p className="lead text-xl text-muted-foreground mb-8">
-            {experience.title} · {experience.date}
-          </p>
+      <p className="font-mono text-[12px] font-bold tracking-[0.14em] text-annotation">
+        {exp.company.toUpperCase()}
+      </p>
+      <h1 className="mt-2 text-[clamp(2rem,4.5vw,3.25rem)] font-black leading-[1.02] tracking-[-0.03em]">
+        {exp.title}
+      </h1>
 
-          <div className="flex flex-wrap gap-2 mb-8 not-prose">
-            {experience.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary"
-              >
-                {tag}
-              </span>
-            ))}
+      <dl className="mt-8 border-t-2 border-ink">
+        <div className="grid grid-cols-[96px_1fr] items-baseline gap-3 border-b border-rule py-3">
+          <dt className="font-mono text-[11px] font-bold tracking-[0.12em] text-annotation">
+            DATES
+          </dt>
+          <dd className="font-mono text-[14px] text-ink-2">{exp.date}</dd>
+        </div>
+        {tags.length > 0 && (
+          <div className="grid grid-cols-[96px_1fr] items-baseline gap-3 border-b border-rule py-3">
+            <dt className="font-mono text-[11px] font-bold tracking-[0.12em] text-annotation">
+              STACK
+            </dt>
+            <dd className="flex flex-wrap gap-2">
+              {tags.map((t) => (
+                <span
+                  key={t}
+                  className="border border-rule bg-paper-deep px-2 py-0.5 font-mono text-[11px] tracking-wide text-ink-2"
+                >
+                  {t}
+                </span>
+              ))}
+            </dd>
           </div>
+        )}
+        {link && (
+          <div className="grid grid-cols-[96px_1fr] items-baseline gap-3 border-b border-rule py-3">
+            <dt className="font-mono text-[11px] font-bold tracking-[0.12em] text-annotation">
+              LINK
+            </dt>
+            <dd>
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-semibold underline decoration-2 underline-offset-4 hover:text-mark"
+              >
+                VISIT
+                <ExternalLink
+                  className="size-3.5 text-annotation group-hover:text-mark"
+                  strokeWidth={2.5}
+                />
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
 
-          <ReactMarkdown>{experience.content}</ReactMarkdown>
-        </article>
+      <div className="prose mt-10">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          {stripLeadingH1(exp.content)}
+        </ReactMarkdown>
       </div>
-    </>
+    </article>
   );
 }

@@ -1,15 +1,113 @@
 {
-  "about": {
-    "title": "About",
-    "paragraphs": [
-      "A Software Engineering student at Western University passionate about building resilient, high-performance systems at the intersection of AI, robotics, and cloud-native infrastructure.",
-      "Currently leading a full autonomous VTOL mission system at [Western Aero Design](#experience), building predictive maintenance models at [Motorshield](#experience), and architecting a computer vision analysis platform for [Canada Basketball](#experience).",
-      "I thrive in deep technical challenges — from PX4 firmware and LoRa telemetry to CNN/Transformer architectures and scalable data pipelines. Previously modernized enterprise data infrastructure at [Ajinomoto Foods](#experience), identifying over $150,000 in annual savings."
+  "name": "Pratik Gupta",
+  "fullName": "Pratik Narendra Gupta",
+  "email": "pgupta85@uwo.ca",
+  "location": "London, Ontario, Canada",
+  "context": "Software engineer and MESc researcher in London, Ontario. I work where flight control, security research, and cloud platforms meet — and I take the work through to live testing.",
+  "social": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/pratikngupta"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pratikngupta/"
+    }
+  ],
+  "plates": [
+    {
+      "project": "edge-intelligence",
+      "kicker": "Research",
+      "blurb": "Defending edge networks with a learned attacker–defender game.",
+      "short": "Edge Defense"
+    },
+    {
+      "project": "kubernetes-platform",
+      "kicker": "Platforms",
+      "blurb": "Tenant isolation and self-service on a shared cluster.",
+      "short": "Kubernetes Platform"
+    },
+    {
+      "project": "courtsense",
+      "kicker": "Computer vision",
+      "blurb": "Basketball video analytics, tracked and measured.",
+      "short": "Bench-Bosses 3x3"
+    },
+    {
+      "project": "motorshield",
+      "kicker": "Machine learning",
+      "blurb": "Predicting motor faults before they stop the line.",
+      "short": "Motor-Shield"
+    },
+    {
+      "project": "western-aero-vtol",
+      "kicker": "Flight control",
+      "blurb": "Autonomous flight control for a tilt-tricopter VTOL.",
+      "short": "VTOL Autonomy"
+    }
+  ],
+  "research": {
+    "heading": "Research at Western",
+    "body": "I am a MESc candidate in the Humans & Autonomous Agents Lab at Western University. The lab's question is the one behind much of my research: how do autonomous systems and the people around them act together when information is incomplete?",
+    "bullets": [
+      {
+        "title": "Multi-agent systems",
+        "detail": "Agents that negotiate, compete, and cooperate under uncertainty."
+      },
+      {
+        "title": "Autonomous-vehicle cybersecurity",
+        "detail": "Defensive models for connected and automated vehicles."
+      }
     ]
   },
-  "social": {
-    "github": "https://github.com/pratikngupta",
-    "linkedin": "https://linkedin.com/in/pratikngupta",
-    "email": "mailto:pratikngupta@outlook.com"
+  "vtol": {
+    "heading": "Flying the VTOL myself",
+    "body": "As Technical Controls Director at Western Aero Design (2026–2027), I lead ArduPlane flight control and autonomy for a tilt-tricopter VTOL: drivers, telemetry, and code that survives weather and wind.",
+    "cards": [
+      {
+        "title": "Flight control",
+        "detail": "ArduPlane on MicoAir 743v2 / v3 flight controllers — transition, loiter, and return-to-launch behaviour tuned for a tilt-tricopter."
+      },
+      {
+        "title": "Positioning",
+        "detail": "Holybro H-RTK ZED-F9P GNSS for centimetre-class positioning, with ground truth to check the autopilot against."
+      },
+      {
+        "title": "Earlier stack",
+        "detail": "Before ArduPlane, the team flew PX4 with LoRa telemetry and AprilTag ground references — the history that shaped the current design."
+      }
+    ],
+    "fact": "Previously Software Lead at SAE Aero Design East 2026, Lakeland, Florida — 3rd in Presentation, 4th in Technical Report."
+  },
+  "motorshield": {
+    "heading": "Motor-Shield, and an award",
+    "body": "A hybrid 1D CNN-Transformer reads motor telemetry and flags faults before they become failures. The model was built for prediction, not dashboards — and it was recognised with the Industry / Representation Choice Award at the Canadian Tech Summit.",
+    "fact": "Stack: 1D CNN-Transformer · predictive fault detection",
+    "award": "Industry / Representation Choice Award",
+    "awardCite": "Canadian Tech Summit · Motor-Shield"
+  },
+  "hardware": {
+    "heading": "Built at home, too",
+    "body": "Outside term time I build the kind of systems I research: ESP32 and ESPHome smart-home devices I can reflash from my desk, printed parts on a Bambu Lab A1, and a multi-node homelab running Ubuntu, Docker, Traefik, and Tailscale.",
+    "tags": [
+      "ESP32 / ESPHome",
+      "Bambu Lab A1",
+      "Ubuntu",
+      "Docker",
+      "Traefik",
+      "Tailscale"
+    ]
+  },
+  "photography": {
+    "heading": "Photography, separately",
+    "body": "Deep-sky astrophotography — M31 and beyond — and wildlife, shot on a Canon EOS R50. The full portfolio lives on its own site.",
+    "url": ""
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "body": "Engineering roles and research collaboration — write to pgupta85@uwo.ca. Draft the note here; it opens in your mail app, ready to edit.",
+    "subject": "Engineering / research collaboration — Pratik Gupta",
+    "draft": "Hello Pratik,\n\nI’d like to discuss a software engineering role. I’ve been following your work on flight control and cloud platforms.\n\nBest regards",
+    "status": "Your mail app opens with the draft ready to send."
   }
 }

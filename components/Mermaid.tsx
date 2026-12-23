@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import mermaid from "mermaid";
+import DOMPurify from "dompurify";
 
 interface MermaidProps {
   chart: string;
@@ -9,29 +10,17 @@ interface MermaidProps {
 
 const Mermaid: React.FC<MermaidProps> = ({ chart }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [svgContent, setSvgContent] = useState<string>("");
 
   useEffect(() => {
-    // Initialize mermaid with high contrast settings
+    let cancelled = false;
+
+    // Document-world diagrams: a printed plate — ink lines on white stock,
+    // legible on both paper and carbon sheets.
     mermaid.initialize({
       startOnLoad: false,
-      theme: "base",
+      theme: "neutral",
       securityLevel: "loose",
-      fontFamily: "var(--font-sans)",
-      themeVariables: {
-        primaryColor: "#0f766e", // teal-700
-        primaryTextColor: "#f8fafc", // slate-50
-        primaryBorderColor: "#5eead4", // teal-300
-        lineColor: "#94a3b8", // slate-400
-        secondaryColor: "#1e293b", // slate-900
-        tertiaryColor: "#334155", // slate-700
-        mainBkg: "#1e293b", // slate-900
-        nodeBorder: "#5eead4", // teal-300
-        clusterBkg: "rgba(30, 41, 59, 0.5)", // slate-900 with opacity
-        clusterBorder: "#475569", // slate-600
-        titleColor: "#f1f5f9", // slate-100
-        edgeLabelBackground: "#0f172a", // slate-950
-      },
+      fontFamily: "Archivo, sans-serif",
       flowchart: {
         curve: "basis",
         padding: 20,
@@ -42,22 +31,38 @@ const Mermaid: React.FC<MermaidProps> = ({ chart }) => {
       try {
         const id = `mermaid-${Math.random().toString(36).substr(2, 9)}`;
         const { svg } = await mermaid.render(id, chart);
-        setSvgContent(svg);
+        const clean = DOMPurify.sanitize(svg, {
+          USE_PROFILES: { svg: true, svgFilters: true },
+        });
+        // Parse to a node (no script execution) and swap it in — no innerHTML.
+        const doc = new DOMParser().parseFromString(clean, "image/svg+xml");
+        const svgNode = document.importNode(doc.documentElement, true);
+        if (!cancelled && containerRef.current) {
+          containerRef.current.replaceChildren(svgNode);
+        }
       } catch (error) {
         console.error("Mermaid render error:", error);
-        setSvgContent(`<p class="text-red-500">Failed to render diagram</p>`);
+        if (!cancelled && containerRef.current) {
+          const msg = document.createElement("p");
+          msg.setAttribute("style", "color:#d0342c");
+          msg.textContent = "Failed to render diagram";
+          containerRef.current.replaceChildren(msg);
+        }
       }
     };
 
     renderChart();
+
+    return () => {
+      cancelled = true;
+    };
   }, [chart]);
 
   return (
-    <div className="my-8 w-full overflow-x-auto rounded-lg bg-slate-950 p-6 border border-slate-800 shadow-xl">
+    <div className="my-8 w-full overflow-x-auto border border-ink bg-white p-6">
       <div
         ref={containerRef}
-        className="mermaid flex justify-center min-w-[600px]"
-        dangerouslySetInnerHTML={{ __html: svgContent }}
+        className="mermaid flex min-w-[600px] justify-center"
       />
     </div>
   );

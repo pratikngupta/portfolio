@@ -1,4 +1,5 @@
 ---
+featured: false
 title: "Superhero Search Database"
 description: "A REST API and frontend interface for searching superhero information."
 date: "2023-01-01"

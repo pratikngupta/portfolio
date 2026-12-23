@@ -1,4 +1,5 @@
 ---
+featured: false
 title: "Customer Purchase Recommendation System"
 description: "A Python-based recommendation tool achieving 96% accuracy using TensorFlow and Scikit-Learn."
 date: "2024-05-01"

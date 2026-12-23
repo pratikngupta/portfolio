@@ -1,188 +1,298 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --font-handwriting: var(--font-caveat), cursive;
-}
+/* ─────────────────────────────────────────────────────────────
+   Cream editorial world.
+   Warm cream canvas, generous air, soft hairlines, one muted rust
+   accent for emphasis. Cream is the committed default; the warm-dark
+   variant is the night mode. Light-first and legible everywhere.
+   ───────────────────────────────────────────────────────────── */
 
 :root {
-  --background: #0c0c0c;
-  --foreground: #e2e8f0; /* Off-white for general text */
-  --card: #111111;
-  --card-foreground: #e2e8f0;
-  --popover: #0c0c0c;
-  --popover-foreground: #e2e8f0;
-  --primary: #00BFFF; /* Deep Sky Blue */
-  --primary-foreground: #0c0c0c;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #e2e8f0;
-  --muted: #1a1a1a;
-  --muted-foreground: #94a3b8; /* Slate 400 for muted text */
-  --accent: #1a1a1a;
-  --accent-foreground: #00BFFF;
-  --destructive: #ff0000;
-  --destructive-foreground: #0c0c0c;
-  --border: #333333;
-  --input: #333333;
-  --ring: #00BFFF;
-  --radius: 0px;
+  --paper: #f1efe9;        /* warm cream canvas */
+  --paper-deep: #e8e5dc;   /* recessed cells, hover wash */
+  --ink: #1c1b18;          /* warm near-black — high contrast on cream */
+  --ink-2: #55534b;        /* secondary text */
+  --mark: #b0402c;         /* muted rust accent — emphasis, never decoration */
+  --annotation: #6f6c63;   /* labels/ornament */
+  --rule: #dcd8cd;         /* soft warm hairline */
 }
 
 .dark {
-  --background: #0c0c0c;
-  --foreground: #e2e8f0;
-  --card: #111111;
-  --card-foreground: #e2e8f0;
-  --popover: #0c0c0c;
-  --popover-foreground: #e2e8f0;
-  --primary: #00BFFF; /* Force Blue in Dark Mode */
-  --primary-foreground: #0c0c0c;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #e2e8f0;
-  --muted: #1a1a1a;
-  --muted-foreground: #94a3b8;
-  --accent: #1a1a1a;
-  --accent-foreground: #00BFFF;
-  --destructive: #ff0000;
-  --destructive-foreground: #0c0c0c;
-  --border: #333333;
-  --input: #333333;
-  --ring: #00BFFF;
-}
-/* Nord Theme */
-.nord {
-  --background: #2e3440;
-  --foreground: #d8dee9;
-  --card: #3b4252;
-  --card-foreground: #eceff4;
-  --popover: #3b4252;
-  --popover-foreground: #eceff4;
-  --primary: #88c0d0;
-  --primary-foreground: #2e3440;
-  --secondary: #434c5e;
-  --secondary-foreground: #d8dee9;
-  --muted: #4c566a;
-  --muted-foreground: #d8dee9;
-  --accent: #434c5e;
-  --accent-foreground: #88c0d0;
-  --destructive: #bf616a;
-  --destructive-foreground: #eceff4;
-  --border: #434c5e;
-  --input: #434c5e;
-  --ring: #88c0d0;
+  --paper: #171512;        /* warm near-black canvas */
+  --paper-deep: #100f0c;   /* recessed cells */
+  --ink: #ece7dc;          /* warm paper white */
+  --ink-2: #a8a29a;        /* secondary */
+  --mark: #e0705c;         /* night rust */
+  --annotation: #8d8779;   /* labels */
+  --rule: #322e28;         /* soft hairline */
 }
 
-/* Obsidian Theme */
-.obsidian {
-  --background: #111111; /* Extremely dark grey, near black */
-  --foreground: #dcddde; /* Off-white for text */
-  --card: #202020; /* Dark grey for cards */
-  --card-foreground: #dcddde;
-  --popover: #202020;
-  --popover-foreground: #dcddde;
-  --primary: #7b6cbd; /* Purple/Blue accent */
-  --primary-foreground: #ffffff;
-  --secondary: #2f2f2f;
-  --secondary-foreground: #dcddde;
-  --muted: #2f2f2f;
-  --muted-foreground: #999999;
-  --accent: #2f2f2f;
-  --accent-foreground: #7b6cbd;
-  --destructive: #f44336;
-  --destructive-foreground: #ffffff;
-  --border: #333333;
-  --input: #333333;
-  --ring: #7b6cbd;
-}
-
-/* One Dark Pro Theme */
-.one-dark-pro {
-  --background: #282c34;
-  --foreground: #abb2bf;
-  --card: #21252b;
-  --card-foreground: #abb2bf;
-  --popover: #21252b;
-  --popover-foreground: #abb2bf;
-  --primary: #61afef; /* Blue */
-  --primary-foreground: #282c34;
-  --secondary: #3b4048;
-  --secondary-foreground: #abb2bf;
-  --muted: #3b4048;
-  --muted-foreground: #5c6370;
-  --accent: #3b4048;
-  --accent-foreground: #61afef;
-  --destructive: #e06c75;
-  --destructive-foreground: #abb2bf;
-  --border: #3b4048;
-  --input: #3b4048;
-  --ring: #61afef;
-}
-
-/* One Light Pro Theme (Solarized High Contrast) */
-.one-light-pro {
-  --background: #fdf6e3; /* Base3 (Cream) */
-  --foreground: #002b36; /* Base03 (Darkest Text) */
-  --card: #eee8d5;       /* Base2 */
-  --card-foreground: #002b36;
-  --popover: #eee8d5;
-  --popover-foreground: #002b36;
-  --primary: #268bd2;    /* Blue */
-  --primary-foreground: #fdf6e3;
-  --secondary: #d3dce6;  /* Custom Darker Secondary for visibility */
-  --secondary-foreground: #002b36;
-  --muted: #e0e6ed;      /* Custom Muted */
-  --muted-foreground: #586e75; /* Base01 (Darker Grey for muted text) */
-  --accent: #eee8d5;
-  --accent-foreground: #268bd2;
-  --destructive: #dc322f;
-  --destructive-foreground: #fdf6e3;
-  --border: #93a1a1;
-  --input: #93a1a1;
-  --ring: #268bd2;
-}
-
-/* VS Code Dark Theme */
-.vscode-modern-dark {
-  --background: #1f1f1f;
-  --foreground: #cccccc;
-  --card: #252526;
-  --card-foreground: #cccccc;
-  --popover: #252526;
-  --popover-foreground: #cccccc;
-  --primary: #007acc;
-  --primary-foreground: #ffffff;
-  --secondary: #2d2d2d;
-  --secondary-foreground: #cccccc;
-  --muted: #2d2d2d;
-  --muted-foreground: #858585;
-  --accent: #37373d;
-  --accent-foreground: #007acc;
-  --destructive: #f14c4c;
-  --destructive-foreground: #ffffff;
-  --border: #3e3e42;
-  --input: #3e3e42;
-  --ring: #007acc;
-}
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-muted-foreground: var(--muted-foreground);
-  --font-sans: "Monaspace Neon", monospace; /* Enforce Monospace */
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mark: var(--mark);
+  --color-annotation: var(--annotation);
+  --color-rule: var(--rule);
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Monaspace Krypton", ui-monospace, SFMono-Regular, monospace;
+  --radius: 0px;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Monaspace Neon", monospace;
-  line-height: 1.6;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
+/* T-minus strip entrance: cells rise, event markers press in.
+   Pure CSS so the strip is never stranded invisible by a failed observer. */
+@keyframes tick-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marker-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ledger row flash: a brief red wash when a timeline node scrolls to it. */
+@keyframes row-flash {
+  from {
+    background: color-mix(in srgb, var(--mark) 16%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+.row-flash {
+  animation: row-flash 1.4s ease-out both;
+}
+
+/* Typing caret for the hero role line. */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.type-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--mark);
+  animation: caret-blink 1s steps(1) infinite;
+}
+/* Spring-green caret on the dark starfield hero. */
+.type-caret.on-dark {
+  background: #00e5a0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Browser surfaces, from the palette ── */
+
 ::selection {
-  background-color: #00BFFF;
-  color: #0c0c0c;
+  background: var(--mark);
+  color: var(--paper);
+}
+
+input,
+textarea {
+  caret-color: var(--mark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--ink) var(--paper-deep);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--paper-deep);
+}
+
+/* ── Type discipline ── */
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+.font-mono,
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Markdown: the document's own prose grammar ── */
+
+.prose {
+  --tw-prose-body: var(--ink-2);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-2);
+  --tw-prose-links: var(--ink);
+  --tw-prose-links-hover: var(--mark);
+  --tw-prose-strong: var(--ink);
+  --tw-prose-bullets: var(--mark);
+  --tw-prose-counters: var(--annotation);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--ink);
+  --tw-prose-captions: var(--annotation);
+  --tw-prose-code: var(--ink);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-th-borders: var(--ink);
+  --tw-prose-td-borders: var(--rule);
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.prose :where(a):not(:where([class~="not-prose"] *)) {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.prose :where(a):hover:not(:where([class~="not-prose"] *)) {
+  color: var(--mark);
+}
+
+.prose :where(h2):not(:where([class~="not-prose"] *)) {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3em;
+}
+
+.prose :where(code):not(:where([class~="not-prose"] *, pre *)) {
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.prose :where(pre):not(:where([class~="not-prose"] *)) {
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.prose :where(blockquote):not(:where([class~="not-prose"] *)) {
+  border-left: 3px solid var(--mark);
+  font-style: normal;
+}
+
+.prose :where(img):not(:where([class~="not-prose"] *)) {
+  border: 1px solid var(--rule);
+}
+
+/* Horizontal scroll without a scrollbar (the registry row on mobile) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Figure plates: every figure carries its label (annotated, never floating) */
+.plate {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.plate-caption {
+  border-top: 1px solid var(--rule);
+  font-family: "Monaspace Krypton", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--annotation);
+  padding: 8px 12px;
+}
+
+/* Deep-space band (avinash-style): near-black teal with a sparse star field. */
+.starfield {
+  background-color: #05141d;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.32) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 32% 68%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 58%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 55% 30%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 8% 82%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 66% 86%, rgba(255, 255, 255, 0.24) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 42% 12%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 94% 30%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 22% 44%, rgba(255, 255, 255, 0.2) 0 1px, transparent 1.7px);
+  background-repeat: no-repeat;
+}
+
+/* The full-bleed dark hero uses w-screen; clip so no scrollbar appears. */
+body {
+  overflow-x: clip;
 }

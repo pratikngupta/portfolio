@@ -13,6 +13,9 @@ export interface Experience {
   description: string;
   tags: string[];
   link?: string;
+  when?: string;
+  featured?: boolean;
+  order?: number;
   content: string; // Markdown content
 }
 
@@ -39,6 +42,9 @@ export function getAllExperiences(): Experience[] {
         description: data.description,
         tags: data.tags || [],
         link: data.link,
+        when: data.when,
+        featured: data.featured,
+        order: data.order,
         content,
       } as Experience;
     })
@@ -90,6 +96,9 @@ export function getExperienceBySlug(slug: string): Experience | undefined {
     description: data.description,
     tags: data.tags || [],
     link: data.link,
+    when: data.when,
+    featured: data.featured,
+    order: data.order,
     content,
   } as Experience;
 }

@@ -14,6 +14,10 @@ export interface Project {
   date?: string;
   link?: string;
   github?: string;
+  role?: string;
+  outcome?: string;
+  featured?: boolean;
+  order?: number;
 }
 
 export function getAllProjects(): Project[] {
@@ -52,6 +56,10 @@ export function getAllProjects(): Project[] {
       date: data.date,
       link: data.link,
       github: data.github,
+      role: data.role,
+      outcome: data.outcome,
+      featured: data.featured,
+      order: data.order,
     } as Project;
   });
 
@@ -103,5 +111,9 @@ export function getProjectBySlug(slug: string): Project | null {
     date: data.date,
     link: data.link,
     github: data.github,
+    role: data.role,
+    outcome: data.outcome,
+    featured: data.featured,
+    order: data.order,
   } as Project;
 }

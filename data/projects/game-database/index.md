@@ -1,4 +1,5 @@
 ---
+featured: false
 title: "Game Database"
 description: "A comprehensive database model integrated with Xbox and Steam APIs for real-time game data."
 date: "2023-01-01"

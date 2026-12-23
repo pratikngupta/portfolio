@@ -1,31 +1,26 @@
 ---
-title: "CourtSense"
-description: "Automated computer vision system analyzing 3x3 basketball gameplay to provide strategic insights for Canada Basketball."
-tags: ["Python", "Computer Vision", "Machine Learning", "Full Stack"]
+title: "Bench-Bosses 3x3 Basketball Video Analytics v2.0.0"
+role: "Build & release"
+outcome: "Released as v2.0.0."
+featured: true
+order: 5
+description: "Automated 3x3 basketball analysis system for Canada Basketball — RF-DETR and SAM 2 detection with ByteTrack identity, turning broadcast footage into professional coaching insight."
+tags: ["YOLO", "SAM2", "court homography", "Next.js", "React"]
 date: "2024-05-01"
-# link: "https://example.com"
-# github: "https://github.com/example/courtsense"
 coverImage: "/courtsense.png"
 ---
 
 ## Overview
 
-CourtSense is an automated system developed for Canada Basketball that leverages computer vision to analyze 3x3 basketball gameplay from broadcast videos. The goal is to provide coaches with actionable strategic insights that were previously difficult or time-consuming to obtain manually.
+CourtSense is an automated **3x3 basketball analysis system**, developed as a capstone sponsored by **Canada Basketball**. It turns broadcast footage into professional coaching insight using state-of-the-art computer vision — detecting players, the ball, and game events, then deriving the metrics coaches actually use: shooting efficiency, pace, and spacing.
 
-## Key Features
+## System
 
-- **Automated Event Detection**: Uses machine learning to detect key game events such as shots, rebounds, and turnovers.
-- **Player Tracking**: Tracks player movements and positioning to analyze spacing and defensive rotations.
-- **Strategic Insights**: Generates reports highlighting team strengths and weaknesses tailored for 3x3 play.
-- **Full-Stack Implementation**: Includes a backend for processing video data and a frontend dashboard for visualizing results.
-
-## Technologies Used
-
-- **Python**: Core logic and data processing.
-- **Computer Vision**: OpenCV and deep learning models (e.g., YOLO, Pose Estimation) for visual analysis.
-- **Machine Learning**: Random Forest or similar classifiers to categorize game state.
-- **Full Stack**: Interface for coaches to upload video and view analytics.
+- **Detection & Tracking**: High-precision object detection and segmentation with **RF-DETR** and **SAM 2**, with **ByteTrack** and custom Vision-Language Models maintaining robust player identity across broadcast footage.
+- **Spatial Pipeline**: A data-processing layer converts **2D video coordinates to 3D court positions** via homography, and synchronizes game events with millisecond-precision **OCR clock reading**.
+- **Coaching Insight**: Derives shooting efficiency, pace factors, and spacing / defensive-rotation analysis tailored to 3x3 play.
+- **Platform**: A responsive, high-performance analysis interface built with **Next.js**, **Tailwind CSS**, and **Docker** — a split-screen "Momentum Metrics" view with secure **Google OAuth** authentication.
 
 ## Impact
 
-This tool dramatically reduces the time required for video analysis, allowing coaches to focus more on strategy and player development. It provides a competitive edge by uncovering patterns that might be missed by the human eye.
+CourtSense dramatically reduces the time required for video analysis, letting coaches focus on strategy and player development — and uncovers patterns the human eye misses.
