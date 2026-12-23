@@ -185,3 +185,42 @@
 @media (prefers-reduced-motion: reduce) {
   .home .home-plate { transition: none; }
 }
+
+/* Integrated archive: full project / experience / note bodies, collapsed
+   behind native <details> so the homepage stays scannable. */
+.home .archive-item { border-top: 1px solid var(--home-line); }
+.home .archive-item:last-child { border-bottom: 1px solid var(--home-line); }
+.home .archive-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; padding: 1.15rem 0.25rem; cursor: pointer; list-style: none; }
+.home .archive-summary::-webkit-details-marker { display: none; }
+.home .archive-summary::after { content: "+"; margin-inline-start: auto; font-weight: 700; color: var(--home-accent); }
+.home .archive-item[open] > .archive-summary::after { content: "−"; }
+.home .archive-summary h3 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+.home .archive-summary .archive-meta { color: var(--home-muted); font-weight: 600; }
+.home .archive-body { padding: 0 0.25rem 1.5rem; max-inline-size: 68ch; }
+.home .archive-body .tags { margin-top: 0; }
+.home .archive-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
+.home .archive-links a { font-weight: 650; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.home .archive-links a:hover { color: var(--home-accent); }
+.home .archive-cover { margin: 1.25rem 0 0; border: 1px solid var(--home-line); border-radius: 14px; overflow: hidden; background: var(--home-paper); }
+.home .archive-cover img { display: block; inline-size: 100%; block-size: auto; }
+.home .archive-cover figcaption { padding: 0.7rem 1rem; font-weight: 600; color: var(--home-muted); }
+.home .resume-plate { margin-top: 2rem; border: 1px solid var(--home-line); border-radius: 14px; overflow: hidden; background: var(--home-paper); }
+.home .resume-plate iframe { display: block; inline-size: 100%; block-size: 75vh; border: 0; }
+.home .resume-plate figcaption { padding: 0.75rem 1rem; font-weight: 600; color: var(--home-muted); }
+
+.home .prose { font-size: 1.06rem; line-height: 1.72; margin-top: 1.25rem; }
+.home .prose > *:first-child { margin-top: 0; }
+.home .prose h2, .home .prose h3 { letter-spacing: -0.02em; line-height: 1.15; margin: 2rem 0 0.7rem; }
+.home .prose h2 { font-size: 1.55rem; } .home .prose h3 { font-size: 1.25rem; }
+.home .prose p, .home .prose ul, .home .prose ol, .home .prose blockquote, .home .prose pre, .home .prose table { margin: 1.05rem 0; }
+.home .prose a { color: var(--home-accent-ink); text-underline-offset: 3px; }
+.home .prose ul, .home .prose ol { padding-inline-start: 1.5rem; }
+.home .prose li { margin: 0.35rem 0; }
+.home .prose blockquote { border-inline-start: 3px solid var(--home-accent); padding-inline-start: 1.1rem; color: var(--home-muted); font-style: italic; }
+.home .prose code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.88em; background: var(--home-tone); padding: 0.15em 0.4em; border-radius: 6px; }
+.home .prose pre { background: var(--home-ink); color: var(--home-bg); padding: 1.1rem 1.25rem; border-radius: 12px; overflow-x: auto; }
+.home .prose pre code { background: transparent; padding: 0; color: inherit; }
+.home .prose table { inline-size: 100%; border-collapse: collapse; }
+.home .prose th, .home .prose td { border: 1px solid var(--home-line); padding: 0.55rem 0.8rem; text-align: start; }
+.home .prose th { background: var(--home-tone); }
+.home .prose img { max-inline-size: 100%; height: auto; border-radius: 12px; }

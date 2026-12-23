@@ -1,9 +1,21 @@
+import Image from "next/image";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import SamplerFan from "@/components/SamplerFan";
+import Mermaid from "@/components/Mermaid";
 import { getHomeData } from "@/lib/site-data";
+import { getAllProjects } from "@/lib/projects";
+import { getAllExperiences } from "@/lib/experience";
+import { getAllPosts } from "@/lib/blog";
 import "./home.css";
+
+const stripLeadingH1 = (md: string) => md.replace(/^\s*#\s+[^\n]*\n+/, "");
 
 export default function Home() {
   const data = getHomeData();
+  const allProjects = getAllProjects();
+  const allExperience = getAllExperiences();
+  const posts = getAllPosts();
   const { plates, projects, experience, research, vtol, motorshield, hardware, photography, contact } = data;
 
   return (
@@ -16,6 +28,8 @@ export default function Home() {
           <a href="#range">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#photography">Photography</a>
+          <a href="#notes">Notes</a>
+          <a href="#resume">Résumé</a>
           <a href="#contact">Get in touch</a>
         </nav>
       </header>
@@ -176,6 +190,90 @@ export default function Home() {
           <p style={{ marginTop: "1.6rem" }}>
             <a className="text-link" href={photography.url || "#photography"} {...(photography.url ? { target: "_blank", rel: "noopener noreferrer" } : { "data-needs": "photography portfolio URL" })}>Photography portfolio ↗</a>
           </p>
+        </section>
+
+        <section className="piece" id="all-projects" aria-labelledby="all-projects-h">
+          <h2 className="ts-title" id="all-projects-h">Every project, in full</h2>
+          <p className="lede">The complete record — {allProjects.length} projects. Open one to read it.</p>
+          {allProjects.map((p) => (
+            <details className="archive-item" key={p.slug}>
+              <summary className="archive-summary">
+                <h3>{p.title}</h3>
+                {p.date && <span className="archive-meta">{p.date}</span>}
+              </summary>
+              <div className="archive-body">
+                {p.description && <p>{p.description}</p>}
+                {!!p.tags?.length && <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {(p.link && p.link !== "#") || (p.github && p.github !== "#") ? (
+                  <p className="archive-links">
+                    {p.link && p.link !== "#" && <a href={p.link} target="_blank" rel="noopener noreferrer">Live ↗</a>}
+                    {p.github && p.github !== "#" && <a href={p.github} target="_blank" rel="noopener noreferrer">Source ↗</a>}
+                  </p>
+                ) : null}
+                {p.coverImage && (
+                  <figure className="archive-cover">
+                    <Image src={p.coverImage} alt={`${p.title} interface`} width={1911} height={1265} sizes="(max-width: 1240px) 100vw, 1240px" />
+                    <figcaption>{p.title}</figcaption>
+                  </figure>
+                )}
+                <div className="prose">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+                    code({ className, children }) {
+                      const match = /language-(\w+)/.exec(className || "");
+                      if (match?.[1] === "mermaid") return <Mermaid chart={String(children).replace(/\n$/, "")} />;
+                      return <code className={className}>{children}</code>;
+                    },
+                  }}>{stripLeadingH1(p.content)}</ReactMarkdown>
+                </div>
+              </div>
+            </details>
+          ))}
+        </section>
+
+        <section className="piece" id="all-experience" aria-labelledby="all-exp-h">
+          <h2 className="ts-title" id="all-exp-h">The full record</h2>
+          <p className="lede">Every role, in full — {allExperience.length} entries. Open one to read it.</p>
+          {allExperience.map((e) => (
+            <details className="archive-item" key={e.slug}>
+              <summary className="archive-summary">
+                <h3>{e.title} — {e.company}</h3>
+                {e.date && <span className="archive-meta">{e.date}</span>}
+              </summary>
+              <div className="archive-body">
+                {e.description && <p>{e.description}</p>}
+                {!!e.tags?.length && <ul className="tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {e.link && e.link !== "#" && <p className="archive-links"><a href={e.link} target="_blank" rel="noopener noreferrer">Visit ↗</a></p>}
+                <div className="prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{stripLeadingH1(e.content)}</ReactMarkdown></div>
+              </div>
+            </details>
+          ))}
+        </section>
+
+        <section className="piece" id="notes" aria-labelledby="notes-h">
+          <h2 className="ts-title" id="notes-h">Notes</h2>
+          <p className="lede">{posts.length} notes, written as I go.</p>
+          {posts.map((p) => (
+            <details className="archive-item" key={p.slug}>
+              <summary className="archive-summary">
+                <h3>{p.title}</h3>
+                {p.date && <span className="archive-meta">{p.date}</span>}
+              </summary>
+              <div className="archive-body">
+                {p.description && <p>{p.description}</p>}
+                <div className="prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{stripLeadingH1(p.content)}</ReactMarkdown></div>
+              </div>
+            </details>
+          ))}
+        </section>
+
+        <section className="piece" id="resume" aria-labelledby="resume-h">
+          <h2 className="ts-title" id="resume-h">Résumé</h2>
+          <p className="lede">The one-page version, for recruiters who prefer PDFs.</p>
+          <p style={{ marginTop: "1.25rem" }}><a className="ts-button" href="/resume.pdf" download>Download PDF</a></p>
+          <figure className="resume-plate">
+            <iframe src="/resume.pdf" title="Résumé — Pratik Gupta" />
+            <figcaption>Curriculum vitae — Pratik Gupta</figcaption>
+          </figure>
         </section>
 
         <section className="piece" id="contact" aria-labelledby="contact-h">
