@@ -281,6 +281,9 @@
 .home .view-more > summary { width: fit-content; list-style: none; cursor: pointer; }
 .home .view-more > summary::-webkit-details-marker { display: none; }
 .home .section-cta { margin-top: 1.5rem; }
+.home .beyond-block { margin-top: 2rem; }
+.home .beyond-block + .beyond-block { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--home-line); }
+.home .beyond-subhead { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 575; font-size: clamp(1.35rem, 2.2vw, 1.8rem); letter-spacing: -0.02em; }
 
 .home-plate-cta { margin: 0.35rem 0 0; }
 .home-plate-cta a { font-weight: 650; font-size: 0.9rem; color: var(--home-accent-ink); text-underline-offset: 3px; }

@@ -4,7 +4,7 @@ Personal portfolio built with **Next.js 16** (App Router, static export), **Reac
 
 ## Routes
 
-- `/` — Editorial overview: hero with interactive project deck, Featured Projects, Research at Western, VTOL autonomy, Motor-Shield recognition, Experience timeline, Home lab & hardware, Photography, and Contact.
+- `/` — Editorial overview: Hero with interactive project deck, Featured Projects, Experience & leadership, Research, Beyond work (home lab & photography), and Contact.
 - `/projects` — Full archive of all projects with **All / Featured** filtering.
 - `/projects/[slug]` — Statically generated case studies with markdown, Mermaid architecture diagrams, cover images, and previous/next project navigation.
 - `/resume` — Dedicated résumé page with PDF download, new-tab link, and desktop viewer (`public/resume.pdf`).

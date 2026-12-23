@@ -24,9 +24,9 @@ export function SiteHeader({
       </Link>
       <nav aria-label="Primary">
         <Link href="/projects">Projects</Link>
-        <Link href={`${prefix}#research`}>Research</Link>
         <Link href={`${prefix}#experience`}>Experience</Link>
-        <Link href={`${prefix}#photography`}>Photography</Link>
+        <Link href={`${prefix}#research`}>Research</Link>
+        <Link href={`${prefix}#beyond`}>Beyond work</Link>
         {hasNotes && <Link href={`${prefix}#notes`}>Notes</Link>}
         <Link href="/resume">Résumé</Link>
         <Link href={`${prefix}#contact`}>Get in touch</Link>

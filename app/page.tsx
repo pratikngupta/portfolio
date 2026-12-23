@@ -22,8 +22,6 @@ export default function Home() {
     projects,
     experience,
     research,
-    vtol,
-    motorshield,
     hardware,
     photography,
     contact,
@@ -125,57 +123,6 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="piece" id="research" aria-labelledby="research-h">
-          <div className="split">
-            <div>
-              <h2 className="ts-title" id="research-h">
-                {research.heading}
-              </h2>
-              <p className="lede">{research.body}</p>
-            </div>
-            <div className="records">
-              {research.bullets.map((b) => (
-                <p key={b.title}>
-                  <strong>{b.title}</strong>
-                  <span>{b.detail}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="piece" id="vtol" aria-labelledby="vtol-h">
-          <h2 className="ts-title" id="vtol-h">
-            {vtol.heading}
-          </h2>
-          <p className="lede">{vtol.body}</p>
-          <div className="detail-grid">
-            {vtol.cards.map((card) => (
-              <figure className="detail-card" key={card.title}>
-                <figcaption>{card.title}</figcaption>
-                <p>{card.detail}</p>
-              </figure>
-            ))}
-          </div>
-          <p className="fact">{vtol.fact}</p>
-        </section>
-
-        <section className="piece" id="recognition" aria-labelledby="ms-h">
-          <div className="split">
-            <div>
-              <h2 className="ts-title" id="ms-h">
-                {motorshield.heading}
-              </h2>
-              <p className="lede">{motorshield.body}</p>
-              <p className="fact">{motorshield.fact}</p>
-            </div>
-            <blockquote className="award">
-              <p>{motorshield.award}</p>
-              <cite>{motorshield.awardCite}</cite>
-            </blockquote>
-          </div>
-        </section>
-
         <section className="piece" id="experience" aria-labelledby="exp-h">
           <h2 className="ts-title" id="exp-h">
             Experience &amp; leadership
@@ -236,51 +183,72 @@ export default function Home() {
           </details>
         </section>
 
-        <section className="piece" id="hardware" aria-labelledby="hw-h">
-          <h2 className="ts-title" id="hw-h">
-            {hardware.heading}
-          </h2>
-          <p className="lede">{hardware.body}</p>
-          <ul className="tags" aria-label="Home lab and hardware tools">
-            {hardware.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+        <section className="piece" id="research" aria-labelledby="research-h">
+          <div className="split">
+            <div>
+              <h2 className="ts-title" id="research-h">
+                {research.heading}
+              </h2>
+              <p className="lede">{research.body}</p>
+            </div>
+            <div className="records">
+              {research.bullets.map((b) => (
+                <p key={b.title}>
+                  <strong>{b.title}</strong>
+                  <span>{b.detail}</span>
+                </p>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section className="piece" id="photography" aria-labelledby="photo-h">
-          <h2 className="ts-title" id="photo-h">
-            {photography.heading}
+        <section className="piece" id="beyond" aria-labelledby="beyond-h">
+          <h2 className="ts-title" id="beyond-h">
+            Beyond work
           </h2>
-          <p className="lede">{photography.body}</p>
-          <div className="frames" aria-label="Photography frames">
-            {photography.frames?.map((f) => (
-              <figure key={f.href || f.alt}>
-                <a
-                  className="frame"
-                  href={f.href || photography.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {f.src ? (
-                    <img src={f.src} alt={f.alt} loading="lazy" />
-                  ) : null}
-                </a>
-                <figcaption>{f.caption}</figcaption>
-              </figure>
-            ))}
+
+          <div className="beyond-block" id="hardware">
+            <h3 className="beyond-subhead">{hardware.heading}</h3>
+            <p className="lede">{hardware.body}</p>
+            <ul className="tags" aria-label="Home lab and hardware tools">
+              {hardware.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
           </div>
-          <p style={{ marginTop: "1.6rem" }}>
-            <a
-              className="text-link"
-              href={photography.url || "#photography"}
-              {...(photography.url
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              Photography portfolio ↗
-            </a>
-          </p>
+
+          <div className="beyond-block" id="photography">
+            <h3 className="beyond-subhead">{photography.heading}</h3>
+            <p className="lede">{photography.body}</p>
+            <div className="frames" aria-label="Photography frames">
+              {photography.frames?.map((f) => (
+                <figure key={f.href || f.alt}>
+                  <a
+                    className="frame"
+                    href={f.href || photography.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {f.src ? (
+                      <img src={f.src} alt={f.alt} loading="lazy" />
+                    ) : null}
+                  </a>
+                  <figcaption>{f.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p style={{ marginTop: "1.4rem" }}>
+              <a
+                className="text-link"
+                href={photography.url || "#photography"}
+                {...(photography.url
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                Photography portfolio ↗
+              </a>
+            </p>
+          </div>
         </section>
 
         {posts.length > 0 && (

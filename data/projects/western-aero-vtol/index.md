@@ -11,6 +11,14 @@ order: 2
 
 ## Overview
 
-Technical Controls Director for Western Aero Design (2026–2027): ArduPlane
-flight control and autonomy for a tilt-tricopter VTOL. Earlier stack: PX4,
-LoRa telemetry, and AprilTag ground references.
+As Technical Controls Director at Western Aero Design (2026–2027), I lead ArduPlane flight control and autonomy for a tilt-tricopter VTOL: drivers, telemetry, and code that survives weather and wind.
+
+## Architecture & Hardware
+
+- **Flight control:** ArduPlane on MicoAir 743v2 / v3 flight controllers — transition, loiter, and return-to-launch behaviour tuned for a tilt-tricopter.
+- **Positioning:** Holybro H-RTK ZED-F9P GNSS for centimetre-class positioning, with ground truth to check the autopilot against.
+- **Earlier stack:** Before ArduPlane, the team flew PX4 with LoRa telemetry and AprilTag ground references — the history that shaped the current design.
+
+## Competition Results
+
+Previously Software Lead at SAE Aero Design East 2026 (Lakeland, Florida) — **3rd in Presentation**, **4th in Technical Report**.
