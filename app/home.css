@@ -46,7 +46,7 @@
 
 /* Opening: title/context left, fan centre, pills left, action right */
 .home-opening {
-  min-block-size: 230svh;
+  min-block-size: 130svh;
   padding: var(--home-pad); display: grid; isolation: isolate;
   gap: clamp(0.85rem, 1.65vw, 2rem); align-items: start; align-content: start;
   grid-template-columns: 1fr 3.2fr 1fr;
@@ -170,7 +170,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
     grid-template-areas: "title" "context" "fan" "pills" "action";
-    min-block-size: 190svh;
+    min-block-size: 120svh;
   }
   .home-header nav { flex-wrap: wrap; overflow: visible; margin-left: 0; }
   .home-action { justify-self: stretch; text-align: start; }
@@ -205,7 +205,7 @@
 .home .archive-cover img { display: block; inline-size: 100%; block-size: auto; }
 .home .archive-cover figcaption { padding: 0.7rem 1rem; font-weight: 600; color: var(--home-muted); }
 .home .resume-plate { margin-top: 2rem; border: 1px solid var(--home-line); border-radius: 14px; overflow: hidden; background: var(--home-paper); }
-.home .resume-plate iframe { display: block; inline-size: 100%; block-size: 75vh; border: 0; }
+.home .resume-plate iframe { display: block; inline-size: 100%; block-size: 55vh; border: 0; }
 .home .resume-plate figcaption { padding: 0.75rem 1rem; font-weight: 600; color: var(--home-muted); }
 
 .home .prose { font-size: 1.06rem; line-height: 1.72; margin-top: 1.25rem; }
@@ -224,3 +224,7 @@
 .home .prose th, .home .prose td { border: 1px solid var(--home-line); padding: 0.55rem 0.8rem; text-align: start; }
 .home .prose th { background: var(--home-tone); }
 .home .prose img { max-inline-size: 100%; height: auto; border-radius: 12px; }
+
+.home .view-more { margin-top: 1.5rem; }
+.home .view-more > summary { width: fit-content; list-style: none; cursor: pointer; }
+.home .view-more > summary::-webkit-details-marker { display: none; }
