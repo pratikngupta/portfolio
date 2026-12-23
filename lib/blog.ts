@@ -24,7 +24,7 @@ export function getAllPosts(): BlogPost[] {
     // Check if it's a folder or file
     const fullPath = path.join(blogDirectory, fileName);
     const stat = fs.statSync(fullPath);
-    let slug = fileName.replace(/\.md$/, "");
+    const slug = fileName.replace(/\.md$/, "");
     let fileContents = "";
 
     if (stat.isDirectory()) {

@@ -81,9 +81,9 @@
   },
   "motorshield": {
     "heading": "Motor-Shield, and an award",
-    "body": "A hybrid 1D CNN-Transformer reads motor telemetry and flags faults before they become failures. The model was built for prediction, not dashboards — and it was recognised with the Industry / Representation Choice Award at the Canadian Tech Summit.",
+    "body": "A hybrid 1D CNN-Transformer reads motor telemetry and flags faults before they become failures. The model was built for prediction, not dashboards — and it was recognised with the Representative Choice Award at the Canadian Tech Summit.",
     "fact": "Stack: 1D CNN-Transformer · predictive fault detection",
-    "award": "Industry / Representation Choice Award",
+    "award": "Representative Choice Award",
     "awardCite": "Canadian Tech Summit · Motor-Shield"
   },
   "hardware": {

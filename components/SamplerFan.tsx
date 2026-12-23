@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Link from "next/link";
 
 export type Plate = {
+  slug: string;
   short?: string;
   name: string;
   kicker: string;
@@ -14,99 +16,72 @@ export type Plate = {
 
 // Kept tight enough that rotated side plates stay inside the fan on phones.
 const OFFSETS: Record<number, string> = {
-  [-2]: "translate(-19%, -9%) rotate(-20deg) scale(0.66)",
-  [-1]: "translate(-12%, -6%) rotate(-11deg) scale(0.85)",
-  1: "translate(12%, -6%) rotate(11deg) scale(0.85)",
-  2: "translate(19%, -9%) rotate(20deg) scale(0.66)",
+  [-2]: "translate(-14%, -5%) rotate(-12deg) scale(0.76)",
+  [-1]: "translate(-8%, -3%) rotate(-6deg) scale(0.9)",
+  1: "translate(8%, -3%) rotate(6deg) scale(0.9)",
+  2: "translate(14%, -5%) rotate(12deg) scale(0.76)",
 };
 
 export default function SamplerFan({ plates }: { plates: Plate[] }) {
   const [selected, setSelected] = useState(0);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const manualRef = useRef<{ y: number } | null>(null);
   const active = plates[selected];
 
-  const pick = (i: number) => {
-    manualRef.current = { y: window.scrollY };
-    setSelected(i);
-  };
-
-  // Scroll flips the deck: as the opening scrolls away, the front card
-  // advances through the plates; scrolling back up reverses it. A pill or
-  // plate click takes over until the page scrolls 120px away from the click.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = wrapRef.current;
-      if (!el) return;
-      if (manualRef.current && Math.abs(window.scrollY - manualRef.current.y) < 120) return;
-      manualRef.current = null;
-      const opening = el.closest(".home-opening");
-      if (!opening) return;
-      const rect = opening.getBoundingClientRect();
-      const openingTop = rect.top + window.scrollY;
-      const progress = Math.min(1, Math.max(0, (window.scrollY - openingTop) / (rect.height * 0.55)));
-      setSelected(Math.min(plates.length - 1, Math.floor(progress * plates.length)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [plates.length]);
-
   return (
-    <div className="home-fan-wrap" ref={wrapRef}>
+    <div className="home-fan-wrap">
       <div className="home-fan" aria-label="Selected work">
         {plates.map((p, i) => (
           <article
-            key={p.name}
+            key={p.slug}
             className="home-plate"
             style={{
               transform: OFFSETS[i - selected] ?? "none",
-              zIndex: i === selected ? 1 : 0,
+              zIndex:
+                i === selected
+                  ? 2
+                  : i === selected - 1 || i === selected + 1
+                    ? 1
+                    : 0,
             }}
-            onClick={() => pick(i)}
+            onClick={() => setSelected(i)}
           >
-            <p className="home-plate-k">{p.kicker}</p>
-            <h2>{p.name}</h2>
-            <p>{p.blurb}</p>
+            <h2>{p.short ?? p.name}</h2>
+            <p className="home-plate-blurb">{p.blurb}</p>
             <div className="home-plate-meta">
-              <p className="home-plate-role">{p.role}</p>
+              <p className="home-plate-role">
+                <span>{p.kicker}</span> · {p.role}
+              </p>
               <p className="home-plate-stack">{p.stack}</p>
               <p className="home-plate-outcome">{p.outcome}</p>
+              {i === selected && (
+                <p className="home-plate-cta">
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Read case study →
+                  </Link>
+                </p>
+              )}
             </div>
           </article>
         ))}
       </div>
 
-      <div className="home-pills" role="group" aria-label="Choose a work">
+      <div className="home-pills" role="group" aria-label="Choose a project">
         {plates.map((p, i) => (
           <button
-            key={p.name}
+            key={p.slug}
             type="button"
             aria-pressed={i === selected}
-            onClick={() => pick(i)}
+            onClick={() => setSelected(i)}
           >
             {p.short ?? p.name}
           </button>
         ))}
       </div>
 
-      <p className="home-choice" aria-live="polite">
-        <strong>{active.name}</strong>
-        <span>
-          {" "}
-          — {active.role}. {active.stack}. {active.outcome}
-        </span>
+      <p className="sr-only" aria-live="polite">
+        {active.name} — {active.role}. {active.outcome}
       </p>
     </div>
   );

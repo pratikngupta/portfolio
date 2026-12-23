@@ -6,10 +6,13 @@ import type { Plate } from "@/components/SamplerFan";
 export type { Plate };
 
 export interface HomeProject {
+  slug: string;
   title: string;
   role: string;
   stack: string;
   outcome: string;
+  link?: string;
+  github?: string;
 }
 
 export interface HomeExperience {
@@ -60,6 +63,7 @@ export function getHomeData(): HomeData {
       );
     }
     return {
+      slug: project.slug,
       short: entry.short,
       name: project.title,
       kicker: entry.kicker,
@@ -71,10 +75,13 @@ export function getHomeData(): HomeData {
   });
 
   const projects: HomeProject[] = featuredProjects.map((p) => ({
+    slug: p.slug,
     title: p.title,
     role: p.role ?? "",
     stack: p.tags.join(", "),
     outcome: p.outcome ?? p.description,
+    link: p.link,
+    github: p.github,
   }));
 
   const experience: HomeExperience[] = getAllExperiences()

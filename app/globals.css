@@ -1,34 +1,14 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* ─────────────────────────────────────────────────────────────
-   Cream editorial world.
-   Warm cream canvas, generous air, soft hairlines, one muted rust
-   accent for emphasis. Cream is the committed default; the warm-dark
-   variant is the night mode. Light-first and legible everywhere.
-   ───────────────────────────────────────────────────────────── */
-
 :root {
-  --paper: #f1efe9;        /* warm cream canvas */
-  --paper-deep: #e8e5dc;   /* recessed cells, hover wash */
-  --ink: #1c1b18;          /* warm near-black — high contrast on cream */
-  --ink-2: #55534b;        /* secondary text */
-  --mark: #b0402c;         /* muted rust accent — emphasis, never decoration */
-  --annotation: #6f6c63;   /* labels/ornament */
-  --rule: #dcd8cd;         /* soft warm hairline */
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-mark: var(--mark);
-  --color-annotation: var(--annotation);
-  --color-rule: var(--rule);
-  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "Monaspace Krypton", ui-monospace, SFMono-Regular, monospace;
-  --radius: 0px;
+  --bg: #f4f2ec;
+  --paper: #fbfaf6;
+  --ink: #17191d;
+  --muted: #454a50;
+  --accent: #b3401a;
+  --line: #d9d4c6;
+  --tone: #ece7d8;
 }
 
 html {
@@ -49,124 +29,35 @@ html {
   }
 }
 
-/* T-minus strip entrance: cells rise, event markers press in.
-   Pure CSS so the strip is never stranded invisible by a failed observer. */
-@keyframes tick-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes marker-press {
-  0% {
-    opacity: 0;
-    transform: scale(1.7);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.85);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Ledger row flash: a brief red wash when a timeline node scrolls to it. */
-@keyframes row-flash {
-  from {
-    background: color-mix(in srgb, var(--mark) 16%, transparent);
-  }
-  to {
-    background: transparent;
-  }
-}
-.row-flash {
-  animation: row-flash 1.4s ease-out both;
-}
-
-/* Typing caret for the hero role line. */
-@keyframes caret-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-.type-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -0.12em;
-  background: var(--mark);
-  animation: caret-blink 1s steps(1) infinite;
-}
-/* Spring-green caret on the dark starfield hero. */
-.type-caret.on-dark {
-  background: #00e5a0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .type-caret {
-    animation: none;
-    opacity: 1;
-  }
-}
-
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Public Sans", system-ui, sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* ── Browser surfaces, from the palette ── */
-
 ::selection {
-  background: var(--mark);
-  color: var(--paper);
+  background: var(--accent);
+  color: #fff;
 }
 
 input,
 textarea {
-  caret-color: var(--mark);
+  caret-color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--mark);
+  outline: 3px solid #1d6fd1;
   outline-offset: 2px;
 }
 
 * {
-  scrollbar-color: var(--ink) var(--paper-deep);
+  scrollbar-color: var(--ink) var(--tone);
   scrollbar-width: thin;
 }
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--paper-deep);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border: 2px solid var(--paper-deep);
-}
-
-/* ── Type discipline ── */
 
 h1,
 h2,
@@ -174,115 +65,4 @@ h3,
 h4 {
   text-wrap: balance;
   letter-spacing: -0.02em;
-}
-
-.font-mono,
-.tnum {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Markdown: the document's own prose grammar ── */
-
-.prose {
-  --tw-prose-body: var(--ink-2);
-  --tw-prose-headings: var(--ink);
-  --tw-prose-lead: var(--ink-2);
-  --tw-prose-links: var(--ink);
-  --tw-prose-links-hover: var(--mark);
-  --tw-prose-strong: var(--ink);
-  --tw-prose-bullets: var(--mark);
-  --tw-prose-counters: var(--annotation);
-  --tw-prose-quotes: var(--ink);
-  --tw-prose-quote-borders: var(--ink);
-  --tw-prose-captions: var(--annotation);
-  --tw-prose-code: var(--ink);
-  --tw-prose-hr: var(--rule);
-  --tw-prose-th-borders: var(--ink);
-  --tw-prose-td-borders: var(--rule);
-  max-width: 68ch;
-  font-size: 17px;
-  line-height: 1.7;
-}
-
-.prose :where(a):not(:where([class~="not-prose"] *)) {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  font-weight: 600;
-}
-
-.prose :where(a):hover:not(:where([class~="not-prose"] *)) {
-  color: var(--mark);
-}
-
-.prose :where(h2):not(:where([class~="not-prose"] *)) {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 0.3em;
-}
-
-.prose :where(code):not(:where([class~="not-prose"] *, pre *)) {
-  background: var(--paper-deep);
-  border: 1px solid var(--rule);
-  padding: 0.1em 0.35em;
-  font-size: 0.9em;
-}
-
-.prose :where(pre):not(:where([class~="not-prose"] *)) {
-  background: var(--paper-deep);
-  border: 1px solid var(--rule);
-  border-radius: 0;
-}
-
-.prose :where(blockquote):not(:where([class~="not-prose"] *)) {
-  border-left: 3px solid var(--mark);
-  font-style: normal;
-}
-
-.prose :where(img):not(:where([class~="not-prose"] *)) {
-  border: 1px solid var(--rule);
-}
-
-/* Horizontal scroll without a scrollbar (the registry row on mobile) */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Figure plates: every figure carries its label (annotated, never floating) */
-.plate {
-  border: 1px solid var(--rule);
-  background: var(--paper);
-}
-
-.plate-caption {
-  border-top: 1px solid var(--rule);
-  font-family: "Monaspace Krypton", ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--annotation);
-  padding: 8px 12px;
-}
-
-/* Deep-space band (avinash-style): near-black teal with a sparse star field. */
-.starfield {
-  background-color: #05141d;
-  background-image:
-    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.32) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 32% 68%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 88% 58%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 55% 30%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 8% 82%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 66% 86%, rgba(255, 255, 255, 0.24) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 42% 12%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 94% 30%, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 22% 44%, rgba(255, 255, 255, 0.2) 0 1px, transparent 1.7px);
-  background-repeat: no-repeat;
-}
-
-/* The full-bleed dark hero uses w-screen; clip so no scrollbar appears. */
-body {
-  overflow-x: clip;
 }

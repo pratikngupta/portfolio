@@ -20,7 +20,7 @@ const Mermaid: React.FC<MermaidProps> = ({ chart }) => {
       startOnLoad: false,
       theme: "neutral",
       securityLevel: "loose",
-      fontFamily: "Archivo, sans-serif",
+      fontFamily: "Public Sans, system-ui, sans-serif",
       flowchart: {
         curve: "basis",
         padding: 20,
@@ -59,7 +59,10 @@ const Mermaid: React.FC<MermaidProps> = ({ chart }) => {
   }, [chart]);
 
   return (
-    <div className="my-8 w-full overflow-x-auto border border-ink bg-white p-6">
+    <div
+      className="my-8 w-full overflow-x-auto rounded-xl p-6"
+      style={{ border: "1px solid var(--home-line)", background: "var(--home-paper)" }}
+    >
       <div
         ref={containerRef}
         className="mermaid flex min-w-[600px] justify-center"

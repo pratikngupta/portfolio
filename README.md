@@ -1,43 +1,32 @@
-# Modern Portfolio & Blog
+# Pratik Gupta — Portfolio
 
-This is a modern portfolio built with **Next.js**, **Tailwind CSS 4**, and **Framer Motion**.
+Personal portfolio built with **Next.js 16** (App Router, static export), **React 19**, and **Tailwind CSS 4**, styled with Bricolage Grotesque & Public Sans.
 
-## How to add a Blog Post
+## Routes
 
-The blog system is file-system based. You can add posts in two ways:
+- `/` — Editorial overview: hero with interactive project deck, Featured Projects, Research at Western, VTOL autonomy, Motor-Shield recognition, Experience timeline, Home lab & hardware, Photography, and Contact.
+- `/projects` — Full archive of all projects with **All / Featured** filtering.
+- `/projects/[slug]` — Statically generated case studies with markdown, Mermaid architecture diagrams, cover images, and previous/next project navigation.
+- `/resume` — Dedicated résumé page with PDF download, new-tab link, and desktop viewer (`public/resume.pdf`).
 
-### Method 1: Drop a Folder (Recommended)
+## Local Development & Build
 
-Create a new folder in `blog/` with the name of your slug (URL path), and add an `index.md`.
-
-Example: `blog/my-awesome-project/index.md`
-
-```markdown
----
-title: "My Awesome Project"
-date: "2025-12-05"
-description: "How I built this thing."
-tags: ["nextjs", "react"]
-coverImage: "/images/cover.jpg"
----
-
-# Hello World
-
-Content goes here...
+```bash
+npm install
+npm run dev      # Start dev server
+npm run build    # Generate static export in out/
+npm start        # Serve out/ locally on http://localhost:3000
+npm run lint     # Run ESLint
 ```
 
-You can also drop images in that same folder and reference them like `![My Image](./image.png)` (Note: for local images in markdown to work perfectly with Next.js Image optimization, you might need extra plugins, but standard markdown image syntax with relative paths requires some config or putting images in `public/`. For simplicity, put images in `public/images/` and reference as `/images/...` or configure `remark` plugins).
-_Note: The current setup simply renders markdown. For relative image support in the same folder, standard `react-markdown` won't automatically resolve Next.js public paths relative to the blog folder unless we process the AST. For now, use absolute paths to `public` folder like `/my-image.png`._
+GitHub Actions builds with `basePath: "/portfolio"` for GitHub Pages deployment (`next.config.ts`).
 
-### Method 2: Drop a File
+## Updating Content
 
-Create a markdown file directly in `blog/`.
+All site content lives under `data/` (see [data/README.md](data/README.md) for full details):
 
-Example: `blog/my-post.md`
-
-## Features
-
-- **Modern Design**: Glassmorphism, gradients, and subtle animations.
-- **Dark Mode**: Automatic system detection.
-- **Responsive**: Works on mobile and desktop.
-- **SEO Optimized**: Metadata and semantic HTML.
+- `data/portfolio.json` — Profile info, hero deck plates, narrative sections (research, VTOL, Motor-Shield, hardware, photography), and contact copy.
+- `data/projects/<slug>/index.md` — Project case studies (supports GFM markdown and `mermaid` code fences). Set `featured: true` and `order` to surface a project on `/`.
+- `data/experience/*.md` — Experience entries. Set `featured: true` and `order` to include on the homepage timeline.
+- `data/blog/<slug>/index.md` — Optional notes; the **Notes** section and nav link appear automatically whenever posts are present.
+- `public/resume.pdf` — Downloadable PDF résumé served at `/resume`.

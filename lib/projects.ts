@@ -29,7 +29,7 @@ export function getAllProjects(): Project[] {
   const allProjectsData = fileNames.map((fileName) => {
     const fullPath = path.join(projectsDirectory, fileName);
     const stat = fs.statSync(fullPath);
-    let slug = fileName.replace(/\.md$/, "");
+    const slug = fileName.replace(/\.md$/, "");
     let fileContents = "";
 
     if (stat.isDirectory()) {
