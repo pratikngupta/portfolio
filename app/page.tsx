@@ -11,7 +11,7 @@ export default function Home() {
       <a className="skip-link" href="#top">Skip to content</a>
 
       <header className="home-header">
-        <a className="brand" href="#top">{data.name}</a>
+        <a className="brand" href="#top" aria-label={`${data.name} — back to top`}>PG</a>
         <nav aria-label="Primary">
           <a href="#range">Projects</a>
           <a href="#experience">Experience</a>
