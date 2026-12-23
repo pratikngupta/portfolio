@@ -4,30 +4,20 @@ import DocSection from "@/components/DocSection";
 export default function ResumePage() {
   return (
     <DocSection
-      title="MANIFEST"
+      title="Résumé"
       sheetRef="resume.pdf"
       action={
-        <a
-          href="/resume.pdf"
-          download
-          className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.12em] text-ink-2 hover:text-mark"
-        >
-          <Download className="size-3.5" strokeWidth={2.5} />
-          DOWNLOAD PDF
+        <a href="/resume.pdf" download className="ts-button">
+          <Download className="size-4" strokeWidth={2.5} aria-hidden />
+          Download PDF
         </a>
       }
     >
-      <figure className="plate">
-        <iframe
-          src="/resume.pdf"
-          title="Résumé — Pratik Gupta"
-          className="h-[70vh] w-full md:h-[85vh]"
-        />
-        <figcaption className="plate-caption">
-          FIG. 1 — CURRICULUM VITAE · REFLECTS THE DOCUMENT RECORD ABOVE
-        </figcaption>
+      <figure className="sub-plate">
+        <iframe src="/resume.pdf" title="Résumé — Pratik Gupta" />
+        <figcaption>Curriculum vitae — Pratik Gupta</figcaption>
       </figure>
-      <p className="mt-4 max-w-[68ch] text-[14px] leading-relaxed text-ink-2">
+      <p className="sub-lede">
         If the preview is blocked by your browser, use the download above.
       </p>
     </DocSection>

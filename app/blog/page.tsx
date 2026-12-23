@@ -6,19 +6,20 @@ export default function BlogIndex() {
   const posts = getAllPosts();
 
   return (
-    <DocSection title="NOTES" sheetRef={`${posts.length} ENTRIES`}>
-      <div>
+    <DocSection title="Notes" sheetRef={`${posts.length} entries`}>
+      <ul className="sub-rows">
         {posts.map((p, i) => (
-          <RegisterRow
-            key={p.slug}
-            n={String(i + 1).padStart(2, "0")}
-            title={p.title}
-            meta={p.description}
-            right={p.date}
-            href={`/blog/${p.slug}`}
-          />
+          <li key={p.slug}>
+            <RegisterRow
+              n={String(i + 1).padStart(2, "0")}
+              title={p.title}
+              meta={p.description}
+              right={p.date}
+              href={`/blog/${p.slug}`}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </DocSection>
   );
 }
