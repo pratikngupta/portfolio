@@ -18,16 +18,6 @@
   --rule: #dcd8cd;         /* soft warm hairline */
 }
 
-.dark {
-  --paper: #171512;        /* warm near-black canvas */
-  --paper-deep: #100f0c;   /* recessed cells */
-  --ink: #ece7dc;          /* warm paper white */
-  --ink-2: #a8a29a;        /* secondary */
-  --mark: #e0705c;         /* night rust */
-  --annotation: #8d8779;   /* labels */
-  --rule: #322e28;         /* soft hairline */
-}
-
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
